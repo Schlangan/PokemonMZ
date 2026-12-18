@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "species": [
+    {
+      "id": "bulbasaur",
+      "name": "Bulbasaur",
+      "types": ["grass", "poison"],
+      "baseStats": { "hp": 45, "atk": 49, "def": 49, "spc": 65, "spd": 45 },
+      "learnset": [
+        { "level": 1, "move": "tackle" },
+        { "level": 1, "move": "growl" },
+        { "level": 7, "move": "leechSeed" },
+        { "level": 13, "move": "vineWhip" }
+      ]
+    },
+    {
+      "id": "charmander",
+      "name": "Charmander",
+      "types": ["fire"],
+      "baseStats": { "hp": 39, "atk": 52, "def": 43, "spc": 50, "spd": 65 },
+      "learnset": [
+        { "level": 1, "move": "scratch" },
+        { "level": 1, "move": "growl" },
+        { "level": 9, "move": "ember" }
+      ]
+    },
+    {
+      "id": "squirtle",
+      "name": "Squirtle",
+      "types": ["water"],
+      "baseStats": { "hp": 44, "atk": 48, "def": 65, "spc": 50, "spd": 43 },
+      "learnset": [
+        { "level": 1, "move": "tackle" },
+        { "level": 1, "move": "tailWhip" },
+        { "level": 8, "move": "bubble" },
+        { "level": 15, "move": "waterGun" }
+      ]
+    },
+    {
+      "id": "pikachu",
+      "name": "Pikachu",
+      "types": ["electric"],
+      "baseStats": { "hp": 35, "atk": 55, "def": 30, "spc": 50, "spd": 90 },
+      "learnset": [
+        { "level": 1, "move": "thunderShock" },
+        { "level": 1, "move": "growl" },
+        { "level": 8, "move": "thunderWave" },
+        { "level": 16, "move": "quickAttack" }
+      ]
+    },
+    {
+      "id": "rattata",
+      "name": "Rattata",
+      "types": ["normal"],
+      "baseStats": { "hp": 30, "atk": 56, "def": 35, "spc": 25, "spd": 72 },
+      "learnset": [
+        { "level": 1, "move": "tackle" },
+        { "level": 1, "move": "tailWhip" },
+        { "level": 7, "move": "quickAttack" }
+      ]
+    },
+    {
+      "id": "pidgey",
+      "name": "Pidgey",
+      "types": ["normal", "flying"],
+      "baseStats": { "hp": 40, "atk": 45, "def": 40, "spc": 35, "spd": 56 },
+      "learnset": [
+        { "level": 1, "move": "gust" },
+        { "level": 5, "move": "sandAttack" }
+      ]
+    }
+  ]
+}
