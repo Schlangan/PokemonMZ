@@ -5599,7 +5599,7 @@ PokemonMZ_BattleManager.inflictPokemonStatus = function() {
             target.transform(transformOpponent);
             break;
         case "substitute":
-            this._spriteset.playerPokemonSprite().setOpacity(100);
+            target._battleSprite.setOpacity(100);
             target.giveSubstitute();
             break;
         case "rage":
