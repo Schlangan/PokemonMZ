@@ -1,0 +1,273 @@
+{
+  "version": 1,
+  "moves": [
+    {
+      "id": "tackle",
+      "name": "Tackle",
+      "type": "normal",
+      "category": "damage",
+      "power": 35,
+      "accuracy": 95,
+      "pp": 35,
+      "priority": 0,
+      "target": "opponent",
+      "effects": []
+    },
+    {
+      "id": "scratch",
+      "name": "Scratch",
+      "type": "normal",
+      "category": "damage",
+      "power": 40,
+      "accuracy": 100,
+      "pp": 35,
+      "priority": 0,
+      "target": "opponent",
+      "effects": []
+    },
+    {
+      "id": "gust",
+      "name": "Gust",
+      "type": "normal",
+      "category": "damage",
+      "power": 40,
+      "accuracy": 100,
+      "pp": 35,
+      "priority": 0,
+      "target": "opponent",
+      "effects": []
+    },
+    {
+      "id": "quickAttack",
+      "name": "Quick Attack",
+      "type": "normal",
+      "category": "damage",
+      "power": 40,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 1,
+      "target": "opponent",
+      "effects": []
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "type": "fire",
+      "category": "damage",
+      "power": 40,
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "target": "opponent",
+      "effects": [
+        { "id": "status", "status": "burn", "chance": 10, "target": "opponent" }
+      ]
+    },
+    {
+      "id": "waterGun",
+      "name": "Water Gun",
+      "type": "water",
+      "category": "damage",
+      "power": 40,
+      "accuracy": 100,
+      "pp": 25,
+      "priority": 0,
+      "target": "opponent",
+      "effects": []
+    },
+    {
+      "id": "bubble",
+      "name": "Bubble",
+      "type": "water",
+      "category": "damage",
+      "power": 20,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "target": "opponent",
+      "effects": [
+        { "id": "statStage", "stat": "spd", "stages": -1, "chance": 33, "target": "opponent" }
+      ]
+    },
+    {
+      "id": "vineWhip",
+      "name": "Vine Whip",
+      "type": "grass",
+      "category": "damage",
+      "power": 35,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "target": "opponent",
+      "effects": []
+    },
+    {
+      "id": "razorLeaf",
+      "name": "Razor Leaf",
+      "type": "grass",
+      "category": "damage",
+      "power": 55,
+      "accuracy": 95,
+      "pp": 25,
+      "priority": 0,
+      "highCrit": true,
+      "target": "opponent",
+      "effects": []
+    },
+    {
+      "id": "thunderShock",
+      "name": "Thunder Shock",
+      "type": "electric",
+      "category": "damage",
+      "power": 40,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "target": "opponent",
+      "effects": [
+        { "id": "status", "status": "paralysis", "chance": 10, "target": "opponent" }
+      ]
+    },
+    {
+      "id": "growl",
+      "name": "Growl",
+      "type": "normal",
+      "category": "status",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 40,
+      "priority": 0,
+      "target": "opponent",
+      "effects": [
+        { "id": "statStage", "stat": "atk", "stages": -1, "chance": 100, "target": "opponent" }
+      ]
+    },
+    {
+      "id": "tailWhip",
+      "name": "Tail Whip",
+      "type": "normal",
+      "category": "status",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "target": "opponent",
+      "effects": [
+        { "id": "statStage", "stat": "def", "stages": -1, "chance": 100, "target": "opponent" }
+      ]
+    },
+    {
+      "id": "leer",
+      "name": "Leer",
+      "type": "normal",
+      "category": "status",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 30,
+      "priority": 0,
+      "target": "opponent",
+      "effects": [
+        { "id": "statStage", "stat": "def", "stages": -1, "chance": 100, "target": "opponent" }
+      ]
+    },
+    {
+      "id": "sandAttack",
+      "name": "Sand-Attack",
+      "type": "normal",
+      "category": "status",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 15,
+      "priority": 0,
+      "target": "opponent",
+      "effects": [
+        { "id": "statStage", "stat": "accuracy", "stages": -1, "chance": 100, "target": "opponent" }
+      ]
+    },
+    {
+      "id": "stringShot",
+      "name": "String Shot",
+      "type": "bug",
+      "category": "status",
+      "power": 0,
+      "accuracy": 95,
+      "pp": 40,
+      "priority": 0,
+      "target": "opponent",
+      "effects": [
+        { "id": "statStage", "stat": "spd", "stages": -1, "chance": 100, "target": "opponent" }
+      ]
+    },
+    {
+      "id": "thunderWave",
+      "name": "Thunder Wave",
+      "type": "electric",
+      "category": "status",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 20,
+      "priority": 0,
+      "target": "opponent",
+      "effects": [
+        { "id": "status", "status": "paralysis", "chance": 100, "target": "opponent" }
+      ]
+    },
+    {
+      "id": "poisonPowder",
+      "name": "Poison Powder",
+      "type": "poison",
+      "category": "status",
+      "power": 0,
+      "accuracy": 75,
+      "pp": 35,
+      "priority": 0,
+      "target": "opponent",
+      "effects": [
+        { "id": "status", "status": "poison", "chance": 100, "target": "opponent" }
+      ]
+    },
+    {
+      "id": "sleepPowder",
+      "name": "Sleep Powder",
+      "type": "grass",
+      "category": "status",
+      "power": 0,
+      "accuracy": 75,
+      "pp": 15,
+      "priority": 0,
+      "target": "opponent",
+      "effects": [
+        { "id": "status", "status": "sleep", "chance": 100, "target": "opponent" }
+      ]
+    },
+    {
+      "id": "leechSeed",
+      "name": "Leech Seed",
+      "type": "grass",
+      "category": "status",
+      "power": 0,
+      "accuracy": 90,
+      "pp": 10,
+      "priority": 0,
+      "target": "opponent",
+      "effects": [
+        { "id": "seed", "chance": 100, "target": "opponent" }
+      ]
+    },
+    {
+      "id": "struggle",
+      "name": "Struggle",
+      "type": "normal",
+      "category": "damage",
+      "power": 50,
+      "accuracy": 100,
+      "pp": 10,
+      "priority": 0,
+      "target": "opponent",
+      "neverMiss": true,
+      "effects": [
+        { "id": "recoil", "fraction": 2, "target": "user" }
+      ]
+    }
+  ]
+}
