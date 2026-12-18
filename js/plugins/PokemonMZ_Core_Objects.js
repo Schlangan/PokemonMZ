@@ -8,6 +8,42 @@
  * @author Schlangan
 */
 
+//-----------------------------------------------------------------------------
+// PokemonMZ_EffectRegistry
+//
+// Phase 1: single registration point for move effect types. Handlers wrap the
+// existing effect_* methods so battle behavior stays identical.
+//-----------------------------------------------------------------------------
+
+function PokemonMZ_EffectRegistry() {
+    throw new Error("This is a static class");
+}
+
+PokemonMZ_EffectRegistry._handlers = {};
+
+PokemonMZ_EffectRegistry.register = function(type, definition) {
+    if (!type) {
+        throw new Error("PokemonMZ_EffectRegistry.register requires a type");
+    }
+    this._handlers[type] = Object.assign({
+        timing: "onHit",
+        tags: [],
+        validate: null,
+        apply: null
+    }, definition || {});
+};
+
+PokemonMZ_EffectRegistry.get = function(type) {
+    return this._handlers[type] || null;
+};
+
+PokemonMZ_EffectRegistry.has = function(type) {
+    return Object.prototype.hasOwnProperty.call(this._handlers, type);
+};
+
+PokemonMZ_EffectRegistry.types = function() {
+    return Object.keys(this._handlers);
+};
 
 // Game_Screen edits
 const PokemonMZ_Game_Screen_brightness = Game_Screen.prototype.brightness;
@@ -5815,217 +5851,13 @@ PokemonMZ_Game_Action.prototype.isMoveEffectExcepted = function(effect, target) 
         return false;
     }
 };
-PokemonMZ_Game_Action.prototype.calculateMoveEffect = function(battleData, effect, effectResults) { 
-    switch (effect.type) {
-    case "burnTarget":
-        if (!this.isMoveEffectExcepted(effect, this._opponent)) {
-            effectResults = this.effect_burnTarget(battleData, effect, effectResults);
-        }
-        break;
-    case "freezeTarget":
-        if (!this.isMoveEffectExcepted(effect, this._opponent)) {
-            effectResults = this.effect_freezeTarget(battleData, effect, effectResults);
-        }
-        break;
-    case "confuseTarget":
-        if (!this.isMoveEffectExcepted(effect, this._opponent)) {
-            effectResults = this.effect_confuseTarget(battleData, effect, effectResults);
-        }
-        break;
-    case "flinchTarget":
-        if (!this.isMoveEffectExcepted(effect, this._opponent)) {
-            effectResults = this.effect_flinchTarget(battleData, effect, effectResults);
-        }
-        break;
-    case "paralyzeTarget":
-        if (!this.isMoveEffectExcepted(effect, this._opponent)) {
-            effectResults = this.effect_paralyzeTarget(battleData, effect, effectResults);
-        }
-        break;
-    case "poisonTarget":
-        // In case of several hits, check if the move data allow "all" for poison checks, or only "last"
-        let passMultiHitCheck = true;
-        if (this._moveHits > 1 && this._moveRemainingHits > 1 ) {
-            passMultiHitCheck = effect.multiHitEffect == "all";
-        } else if (this._moveHits > 1 && this._moveRemainingHits == 1 ) {
-            passMultiHitCheck = effect.multiHitEffect == "last";
-        } else if (this._moveHits > 1) {
-            passMultiHitCheck = false;
-        }
-        if (!this.isMoveEffectExcepted(effect, this._opponent) && passMultiHitCheck) {
-            effectResults = this.effect_poisonTarget(battleData, effect, effectResults);
-        }
-        break;
-    case "badPoisonTarget":
-        if (!this.isMoveEffectExcepted(effect, this._opponent)) {
-            effectResults = this.effect_badPoisonTarget(battleData, effect, effectResults);
-        }
-        break;
-    case "bindTarget":
-        effectResults = this.effect_bindTarget(battleData, effect, effectResults);
-        break;
-    case "seedTarget":
-        if (!this.isMoveEffectExcepted(effect, this._opponent)) {
-            effectResults = this.effect_seedTarget(battleData, effect, effectResults);
-        }
-        break;
-    case "sleepTarget":
-        if (!this.isMoveEffectExcepted(effect, this._opponent)) {
-            effectResults = this.effect_sleepTarget(battleData, effect, effectResults);
-        }
-        break;
-    case "accDownTarget":
-        if (!this.isMoveEffectExcepted(effect, this._opponent)) {
-            effectResults = this.effect_accDownTarget(battleData, effect, effectResults);
-        }
-        break;    
-    case "patkDownTarget":
-        if (!this.isMoveEffectExcepted(effect, this._opponent)) {
-            effectResults = this.effect_patkDownTarget(battleData, effect, effectResults);
-        }
-        break;
-    case "pdefDownTarget":
-        if (!this.isMoveEffectExcepted(effect, this._opponent)) {
-            effectResults = this.effect_pdefDownTarget(battleData, effect, effectResults);
-        }
-        break;
-    case "spcDownTarget":
-        if (!this.isMoveEffectExcepted(effect, this._opponent)) {
-            effectResults = this.effect_spcDownTarget(battleData, effect, effectResults);
-        }
-        break;
-    case "spdDownTarget":
-        if (!this.isMoveEffectExcepted(effect, this._opponent)) {
-            effectResults = this.effect_spdDownTarget(battleData, effect, effectResults);
-        }
-        break;
-    case "patkUpUser":
-        if (!this.isMoveEffectExcepted(effect, this._user)) {
-            effectResults = this.effect_patkUpUser(battleData, effect, effectResults);
-        }
-        break;
-    case "pdefUpUser":
-        if (!this.isMoveEffectExcepted(effect, this._user)) {
-            effectResults = this.effect_pdefUpUser(battleData, effect, effectResults);
-        }
-        break;
-    case "spcUpUser":
-        if (!this.isMoveEffectExcepted(effect, this._user)) {
-            effectResults = this.effect_spcUpUser(battleData, effect, effectResults);
-        }
-        break;
-    case "spdUpUser":
-        if (!this.isMoveEffectExcepted(effect, this._user)) {
-            effectResults = this.effect_spdUpUser(battleData, effect, effectResults);
-        }
-        break;
-    case "evaUpUser":
-        if (!this.isMoveEffectExcepted(effect, this._user)) {
-            effectResults = this.effect_evaUpUser(battleData, effect, effectResults);
-        }
-        break;
-    case "mistUser":
-        if (!this.isMoveEffectExcepted(effect, this._user)) {
-            effectResults = this.effect_mistUser(battleData, effect, effectResults);
-        }
-        break;
-    case "healUserPercentHp":
-        if (!this.isMoveEffectExcepted(effect, this._user)) {
-            effectResults = this.effect_healUserPercentHp(battleData, effect, effectResults);
-        }
-        break;
-    case "recoilPercent":
-        if (!this.isMoveEffectExcepted(effect, this._user)) {
-            effectResults = this.effect_recoilPercent(battleData, effect, effectResults);
-        }
-        break;
-    case "faintUser":
-        if (!this.isMoveEffectExcepted(effect, this._user)) {
-            effectResults = this.effect_faintUser(battleData, effect, effectResults);
-        }
-        break;
-    case "forceSwitchOut":
-        effectResults = this.effect_forceSwitchOut(battleData, effect, effectResults);
-        break;
-    case "focusEnergy":
-        effectResults = this.effect_focusEnergy(battleData, effect, effectResults);
-        break;
-    case "disableTargetMove":
-        effectResults = this.effect_disableTargetMove(battleData, effect, effectResults);
-        break;
-    case "mimicTargetMove":
-        effectResults = this.effect_mimicTargetMove(battleData, effect, effectResults);
-        break;
-    case "splash":
-        effectResults = this.effect_splash(battleData, effect, effectResults);
-        break;
-    case "drainTargetHp":
-        effectResults = this.effect_drainTargetHp(battleData, effect, effectResults);
-        break;
-    case "teleport":
-        effectResults = this.effect_teleport(battleData, effect, effectResults);
-        break;
-    case "berserk":
-        effectResults = this.effect_berserkUser(battleData, effect, effectResults);
-        break;
-    case "rage":
-        effectResults = this.effect_rageUser(battleData, effect, effectResults);
-        break;
-    case "minimizeUser":
-        effectResults = this.effect_minimizeUser(battleData, effect, effectResults);
-        break;
-    case "dig":
-        effectResults = this.effect_dig(battleData, effect, effectResults);
-        break;
-    case "fly":
-        effectResults = this.effect_fly(battleData, effect, effectResults);
-        break;
-    case "skullBash":
-        effectResults = this.effect_skullBash(battleData, effect, effectResults);
-        break;
-    case "skyAttack":
-        effectResults = this.effect_skyAttack(battleData, effect, effectResults);
-        break;
-    case "solarBeam":
-        effectResults = this.effect_solarBeam(battleData, effect, effectResults);
-        break;
-    case "razorWind":
-        effectResults = this.effect_razorWind(battleData, effect, effectResults);
-        break;
-    case "moneyDrop":
-        effectResults = this.effect_moneyDrop(battleData, effect, effectResults);
-        break;
-    case "rest":
-        effectResults = this.effect_rest(battleData, effect, effectResults);
-        break;
-    case "lightScreen":
-        effectResults = this.effect_lightScreen(battleData, effect, effectResults);
-        break;
-    case "reflect":
-        effectResults = this.effect_reflect(battleData, effect, effectResults);
-        break;
-    case "rechargeUser":
-        effectResults = this.effect_rechargeUser(battleData, effect, effectResults);
-        break;
-    case "convertType":
-        effectResults = this.effect_convertType(battleData, effect, effectResults);
-        break;
-    case "transform":
-        effectResults = this.effect_transform(battleData, effect, effectResults);
-        break;
-    case "substitute":
-        effectResults = this.effect_substitute(battleData, effect, effectResults);
-        break;
-    case "fixedCrashDamage":
-        if (!this.isMoveEffectExcepted(effect, this._user)) {
-            effectResults = this.effect_fixedCrashDamage(battleData, effect, effectResults);
-        }
-        break;
-    case "resetAllStatsModifiers":
-        effectResults = this.effect_resetAllStatsModifiers(battleData, effect, effectResults);
-        break;
+PokemonMZ_Game_Action.prototype.calculateMoveEffect = function(battleData, effect, effectResults) {
+    const handler = PokemonMZ_EffectRegistry.get(effect.type);
+    if (!handler || !handler.apply) {
+        // Meta / non-dispatch effects (multiHit, highCritical, …) stay handled elsewhere.
+        return effectResults;
     }
-    return effectResults;
+    return handler.apply(this, battleData, effect, effectResults);
 };
 PokemonMZ_Game_Action.prototype.calculateStatusEffects = function(userHp, opponentHp) {
     let userRemainingHp = userHp;
@@ -7589,4 +7421,319 @@ PokemonMZ_Game_Action.prototype.effect_resetAllStatsModifiers = function(battleD
     this._resultSteps.push(["resetStats",this._opponent])
     this._resultSteps.push(["waittext","statsEliminated",this.side()])
     return effectResults;
-}
+};
+
+//-----------------------------------------------------------------------------
+// Effect registrations (Phase 1)
+// Validate mirrors DataManager.verifyMoveEffect; apply wraps existing effect_*.
+//-----------------------------------------------------------------------------
+
+(function() {
+    const mandatoryType = ["type"];
+    const optionalCommon = ["except", "bypassSubstitute"];
+
+    const verifyProps = function(effect, prefix, mandatory, optional) {
+        DataManager.verifyProperties(effect, prefix, mandatory, optional);
+    };
+
+    const applyOpponentExcept = function(methodName) {
+        return function(action, battleData, effect, effectResults) {
+            if (!action.isMoveEffectExcepted(effect, action._opponent)) {
+                return action[methodName](battleData, effect, effectResults);
+            }
+            return effectResults;
+        };
+    };
+
+    const applyUserExcept = function(methodName) {
+        return function(action, battleData, effect, effectResults) {
+            if (!action.isMoveEffectExcepted(effect, action._user)) {
+                return action[methodName](battleData, effect, effectResults);
+            }
+            return effectResults;
+        };
+    };
+
+    const applyDirect = function(methodName) {
+        return function(action, battleData, effect, effectResults) {
+            return action[methodName](battleData, effect, effectResults);
+        };
+    };
+
+    const statusChanceTypes = [
+        "burnTarget", "freezeTarget", "paralyzeTarget", "sleepTarget",
+        "confuseTarget", "flinchTarget", "seedTarget", "badPoisonTarget"
+    ];
+    for (const type of statusChanceTypes) {
+        PokemonMZ_EffectRegistry.register(type, {
+            tags: ["statusInflict"],
+            validate: function(effect, prefix) {
+                verifyProps(
+                    effect,
+                    prefix,
+                    mandatoryType.concat(["percentChance"]),
+                    optionalCommon
+                );
+            },
+            apply: applyOpponentExcept("effect_" + type)
+        });
+    }
+
+    PokemonMZ_EffectRegistry.register("poisonTarget", {
+        tags: ["statusInflict"],
+        validate: function(effect, prefix) {
+            verifyProps(
+                effect,
+                prefix,
+                mandatoryType.concat(["percentChance"]),
+                optionalCommon.concat(["multiHitEffect"])
+            );
+            if (effect.multiHitEffect) {
+                if (!["all", "last"].includes(effect.multiHitEffect)) {
+                    console.error(prefix + "Unknown Multi Hit Effect: " + effect.multiHitEffect);
+                }
+            }
+        },
+        apply: function(action, battleData, effect, effectResults) {
+            // In case of several hits, check if the move data allow "all" for poison checks, or only "last"
+            let passMultiHitCheck = true;
+            if (action._moveHits > 1 && action._moveRemainingHits > 1) {
+                passMultiHitCheck = effect.multiHitEffect == "all";
+            } else if (action._moveHits > 1 && action._moveRemainingHits == 1) {
+                passMultiHitCheck = effect.multiHitEffect == "last";
+            } else if (action._moveHits > 1) {
+                passMultiHitCheck = false;
+            }
+            if (!action.isMoveEffectExcepted(effect, action._opponent) && passMultiHitCheck) {
+                return action.effect_poisonTarget(battleData, effect, effectResults);
+            }
+            return effectResults;
+        }
+    });
+
+    PokemonMZ_EffectRegistry.register("bindTarget", {
+        tags: ["bind"],
+        validate: function(effect, prefix) {
+            verifyProps(
+                effect,
+                prefix,
+                mandatoryType.concat(["min", "max", "percentChances"]),
+                optionalCommon
+            );
+        },
+        apply: applyDirect("effect_bindTarget")
+    });
+
+    PokemonMZ_EffectRegistry.register("disableTargetMove", {
+        validate: function(effect, prefix) {
+            verifyProps(
+                effect,
+                prefix,
+                mandatoryType.concat(["minTurn", "maxTurn", "select"]),
+                optionalCommon
+            );
+            if (effect.select) {
+                if (!["random"].includes(effect.select)) {
+                    console.error(prefix + "Unknown Disable Target Move Select: " + effect.select);
+                }
+            }
+        },
+        apply: applyDirect("effect_disableTargetMove")
+    });
+
+    PokemonMZ_EffectRegistry.register("drainTargetHp", {
+        validate: function(effect, prefix) {
+            verifyProps(
+                effect,
+                prefix,
+                mandatoryType.concat(["percentDamageDrain", "text"]),
+                optionalCommon
+            );
+        },
+        apply: applyDirect("effect_drainTargetHp")
+    });
+
+    PokemonMZ_EffectRegistry.register("recoilPercent", {
+        validate: function(effect, prefix) {
+            verifyProps(
+                effect,
+                prefix,
+                mandatoryType.concat(["value"]),
+                optionalCommon
+            );
+        },
+        apply: applyUserExcept("effect_recoilPercent")
+    });
+
+    PokemonMZ_EffectRegistry.register("healUserPercentHp", {
+        validate: function(effect, prefix) {
+            verifyProps(
+                effect,
+                prefix,
+                mandatoryType.concat(["value"]),
+                optionalCommon
+            );
+        },
+        apply: applyUserExcept("effect_healUserPercentHp")
+    });
+
+    PokemonMZ_EffectRegistry.register("berserk", {
+        tags: ["berserk"],
+        validate: function(effect, prefix) {
+            verifyProps(
+                effect,
+                prefix,
+                mandatoryType.concat(["min", "max"]),
+                optionalCommon
+            );
+        },
+        apply: applyDirect("effect_berserkUser")
+    });
+
+    PokemonMZ_EffectRegistry.register("fixedCrashDamage", {
+        validate: function(effect, prefix) {
+            verifyProps(
+                effect,
+                prefix,
+                mandatoryType.concat(["value"]),
+                optionalCommon
+            );
+        },
+        apply: applyUserExcept("effect_fixedCrashDamage")
+    });
+
+    const twoTurnTypes = ["dig", "fly", "skullBash", "skyAttack", "razorWind", "solarBeam"];
+    for (const type of twoTurnTypes) {
+        PokemonMZ_EffectRegistry.register(type, {
+            tags: ["twoTurn"],
+            validate: function(effect, prefix) {
+                verifyProps(
+                    effect,
+                    prefix,
+                    mandatoryType,
+                    optionalCommon.concat(["animationTurn1"])
+                );
+            },
+            apply: applyDirect("effect_" + type)
+        });
+    }
+
+    const stageTypes = [
+        "patkUpUser", "pdefUpUser", "spcUpUser", "spdUpUser", "evaUpUser",
+        "patkDownTarget", "pdefDownTarget", "spcDownTarget", "spdDownTarget", "accDownTarget"
+    ];
+    const stageUserTypes = ["patkUpUser", "pdefUpUser", "spcUpUser", "spdUpUser", "evaUpUser"];
+    for (const type of stageTypes) {
+        const onUser = stageUserTypes.includes(type);
+        PokemonMZ_EffectRegistry.register(type, {
+            tags: ["stageModifier"],
+            validate: function(effect, prefix) {
+                verifyProps(
+                    effect,
+                    prefix,
+                    mandatoryType.concat(["stage", "percentChance"]),
+                    optionalCommon
+                );
+            },
+            apply: onUser
+                ? applyUserExcept("effect_" + type)
+                : applyOpponentExcept("effect_" + type)
+        });
+    }
+
+    PokemonMZ_EffectRegistry.register("forceSwitchOut", {
+        validate: function(effect, prefix) {
+            verifyProps(
+                effect,
+                prefix,
+                mandatoryType.concat(["message"]),
+                optionalCommon
+            );
+        },
+        apply: applyDirect("effect_forceSwitchOut")
+    });
+
+    // Simple on-hit effects with no extra required params beyond type
+    const simpleApply = {
+        focusEnergy: "effect_focusEnergy",
+        minimizeUser: "effect_minimizeUser",
+        rage: "effect_rageUser",
+        splash: "effect_splash",
+        teleport: "effect_teleport",
+        faintUser: "effect_faintUser",
+        moneyDrop: "effect_moneyDrop",
+        rest: "effect_rest",
+        lightScreen: "effect_lightScreen",
+        reflect: "effect_reflect",
+        rechargeUser: "effect_rechargeUser",
+        convertType: "effect_convertType",
+        substitute: "effect_substitute",
+        resetAllStatsModifiers: "effect_resetAllStatsModifiers",
+        mistUser: "effect_mistUser",
+        mimicTargetMove: "effect_mimicTargetMove",
+        transform: "effect_transform"
+    };
+
+    for (const type of Object.keys(simpleApply)) {
+        const methodName = simpleApply[type];
+        let applyFn;
+        if (type === "faintUser" || type === "mistUser") {
+            applyFn = applyUserExcept(methodName);
+        } else {
+            applyFn = applyDirect(methodName);
+        }
+        PokemonMZ_EffectRegistry.register(type, {
+            validate: function(effect, prefix) {
+                verifyProps(effect, prefix, mandatoryType, optionalCommon);
+            },
+            apply: applyFn
+        });
+    }
+
+    PokemonMZ_EffectRegistry.register("bide", {
+        timing: "meta",
+        tags: ["meta", "bide"],
+        validate: function(effect, prefix) {
+            verifyProps(
+                effect,
+                prefix,
+                mandatoryType.concat("unleashAnimationId"),
+                optionalCommon
+            );
+            if (effect.unleashAnimationId) {
+                if (!DataManager.declared.animations.includes(effect.unleashAnimationId)) {
+                    console.error(prefix + "Unknown AnimationHit id: " + effect.unleashAnimationId);
+                }
+            }
+        },
+        apply: null
+    });
+
+    PokemonMZ_EffectRegistry.register("multiHit", {
+        timing: "meta",
+        tags: ["meta", "multiHit"],
+        validate: function(effect, prefix) {
+            verifyProps(
+                effect,
+                prefix,
+                mandatoryType.concat(["min", "max", "percentChances"]),
+                optionalCommon
+            );
+        },
+        apply: null
+    });
+
+    const metaSimple = [
+        "highCritical", "oneHitKO", "metronome", "mirrorMove", "counter"
+    ];
+    for (const type of metaSimple) {
+        PokemonMZ_EffectRegistry.register(type, {
+            timing: "meta",
+            tags: ["meta", type],
+            validate: function(effect, prefix) {
+                verifyProps(effect, prefix, mandatoryType, optionalCommon);
+            },
+            apply: null
+        });
+    }
+})();
